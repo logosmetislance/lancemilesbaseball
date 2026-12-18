@@ -13,13 +13,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Google Calendar Appointment Scheduling -->
+  <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+  <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
 </head>
 <body>
 
   <!-- Top Announcement Bar -->
   <div class="announcement-bar">
     <div class="container bar-content">
-      <a href="mailto:coachlancemiles@gmail.com" class="bar-link contact-coach-trigger">Contact Coach</a>
+      <a href="mailto:coachlancemiles@gmail.com" class="bar-link contact-coach-trigger">Email Coach</a>
     </div>
   </div>
 
@@ -42,7 +46,9 @@
         <a href="#services">Services</a>
         <a href="#vafwcws">Method</a>
         <a href="#faq">FAQ</a>
-        <a href="mailto:coachlancemiles@gmail.com" class="nav-cta contact-coach-trigger">Contact Coach</a>
+        <div class="gcal-btn-wrap gcal-btn-nav">
+          <span class="gcal-btn-target" data-gcal-schedule-btn></span>
+        </div>
       </nav>
 
       <!-- Mobile Menu Toggle Button -->
@@ -61,7 +67,9 @@
       <a href="#services" class="mobile-link">Services</a>
       <a href="#vafwcws" class="mobile-link">Method</a>
       <a href="#faq" class="mobile-link">FAQ</a>
-      <a href="mailto:coachlancemiles@gmail.com" class="mobile-cta-btn contact-coach-trigger">Contact Coach</a>
+      <div class="gcal-btn-wrap gcal-btn-mobile">
+        <span class="gcal-btn-target" data-gcal-schedule-btn></span>
+      </div>
     </div>
   </header>
 
@@ -94,7 +102,9 @@
         </p>
 
         <div class="hero-action-row">
-          <a href="mailto:coachlancemiles@gmail.com" class="btn btn-primary contact-coach-trigger">Contact Coach</a>
+          <div class="gcal-btn-wrap gcal-btn-hero">
+            <span class="gcal-btn-target" data-gcal-schedule-btn></span>
+          </div>
           <a href="#philosophy" class="btn btn-secondary">Explore Philosophy</a>
         </div>
 
@@ -695,6 +705,24 @@
     </div>
   </section>
 
+  <!-- Schedule a Call Section (Inline Google Calendar Appointment Scheduling) -->
+  <section class="section schedule-section" id="schedule">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">BOOK A TIME</span>
+        <h2 class="section-title">Schedule a Call</h2>
+        <p class="section-subtitle">
+          Pick a time that works for you for a quick phone call or FaceTime.
+        </p>
+      </div>
+      <div class="schedule-embed-card">
+        <!-- Google Calendar Appointment Scheduling begin -->
+        <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0TE89fVj-Ps4w4ypc7TPFyNUsm_0vAtIPh6MG5eGZbsPXHGMfxM8dURW7PgLZ3eNhV-Vqn--Oh?gv=true" style="border: 0" width="100%" height="700" frameborder="0" title="Schedule a Call with Coach Lance Miles"></iframe>
+        <!-- end Google Calendar Appointment Scheduling -->
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-container">
@@ -713,7 +741,8 @@
         <a href="#services">Services</a>
         <a href="#vafwcws">Method</a>
         <a href="#faq">FAQ</a>
-        <a href="mailto:coachlancemiles@gmail.com" class="contact-coach-trigger">Contact Coach</a>
+        <a href="#schedule">Schedule a Call</a>
+        <a href="mailto:coachlancemiles@gmail.com" class="contact-coach-trigger">Email Coach</a>
       </div>
 
       <div class="footer-legal">

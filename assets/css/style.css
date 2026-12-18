@@ -1912,3 +1912,84 @@ a {
   color: #94a3b8;
   margin-bottom: 1.25rem;
 }
+
+/* ==========================================================================
+   Google Calendar Appointment Scheduling (Pop-Up Buttons + Inline Section)
+   ========================================================================== */
+.gcal-btn-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.gcal-btn-wrap button {
+  font-family: var(--font-sans) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  border-radius: 30px !important;
+  color: var(--color-black) !important;
+  border: 1px solid var(--color-neon-green) !important;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.35) !important;
+  transition: var(--transition) !important;
+  cursor: pointer !important;
+  line-height: 1.2 !important;
+}
+
+.gcal-btn-wrap button:hover {
+  background-color: var(--color-neon-light) !important;
+  box-shadow: 0 0 22px rgba(34, 197, 94, 0.6) !important;
+  transform: translateY(-1px) !important;
+}
+
+.gcal-btn-nav button {
+  padding: 0.65rem 1.4rem !important;
+  font-size: 0.88rem !important;
+  height: auto !important;
+}
+
+.gcal-btn-hero button {
+  padding: 0.85rem 1.85rem !important;
+  font-size: 0.95rem !important;
+  height: auto !important;
+}
+
+.gcal-btn-mobile {
+  display: flex;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.gcal-btn-mobile button {
+  width: 100% !important;
+  padding: 0.85rem 1.25rem !important;
+  font-size: 0.95rem !important;
+  border-radius: var(--radius-sm) !important;
+  height: auto !important;
+}
+
+.schedule-section {
+  background: var(--bg-sand);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.schedule-embed-card {
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.schedule-embed-card iframe {
+  display: block;
+  width: 100%;
+  height: 700px;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .schedule-embed-card iframe {
+    height: 780px;
+  }
+}

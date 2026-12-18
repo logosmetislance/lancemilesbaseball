@@ -227,12 +227,12 @@ document.addEventListener('DOMContentLoaded', () => {
   contactModal.className = 'contact-modal-overlay';
   contactModal.setAttribute('role', 'dialog');
   contactModal.setAttribute('aria-modal', 'true');
-  contactModal.setAttribute('aria-label', 'Contact Coach Lance Miles');
+  contactModal.setAttribute('aria-label', 'Email Coach Lance Miles');
   contactModal.innerHTML = `
     <div class="contact-modal-card">
       <button type="button" class="contact-modal-close" aria-label="Close">&times;</button>
       <span class="contact-modal-eyebrow">Direct Email</span>
-      <h3 class="contact-modal-title">Contact Coach Lance Miles</h3>
+      <h3 class="contact-modal-title">Email Coach Lance Miles</h3>
       <p class="contact-modal-sub">Send an email directly to Coach Miles:</p>
       <div class="contact-email-box">${COACH_EMAIL}</div>
       <div class="contact-modal-actions">
@@ -275,5 +275,39 @@ document.addEventListener('DOMContentLoaded', () => {
       contactModal.classList.add('active');
       document.body.style.overflow = 'hidden';
     });
+  });
+
+  // Google Calendar Appointment Scheduling Pop-Up Buttons
+  const GCAL_BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0TE89fVj-Ps4w4ypc7TPFyNUsm_0vAtIPh6MG5eGZbsPXHGMfxM8dURW7PgLZ3eNhV-Vqn--Oh?gv=true';
+  const initGcalButtons = () => {
+    if (!window.calendar || !window.calendar.schedulingButton) return false;
+    document.querySelectorAll('[data-gcal-schedule-btn]').forEach(target => {
+      if (target.dataset.gcalLoaded === '1') return;
+      target.dataset.gcalLoaded = '1';
+      window.calendar.schedulingButton.load({
+        url: GCAL_BOOKING_URL,
+        color: '#22c55e',
+        label: 'Schedule a Call',
+        target,
+      });
+    });
+    if (mobileNav) {
+      mobileNav.querySelectorAll('.gcal-btn-mobile').forEach(wrap => {
+        wrap.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+        });
+      });
+    }
+    return true;
+  };
+
+  window.addEventListener('load', () => {
+    if (!initGcalButtons()) {
+      let attempts = 0;
+      const timer = setInterval(() => {
+        attempts += 1;
+        if (initGcalButtons() || attempts >= 20) clearInterval(timer);
+      }, 250);
+    }
   });
 });

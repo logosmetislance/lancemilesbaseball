@@ -277,37 +277,57 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Google Calendar Appointment Scheduling Pop-Up Buttons
+  // Custom Compact Solid-White Schedule a Call Pop-Up Modal
   const GCAL_BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0TE89fVj-Ps4w4ypc7TPFyNUsm_0vAtIPh6MG5eGZbsPXHGMfxM8dURW7PgLZ3eNhV-Vqn--Oh?gv=true';
-  const initGcalButtons = () => {
-    if (!window.calendar || !window.calendar.schedulingButton) return false;
-    document.querySelectorAll('[data-gcal-schedule-btn]').forEach(target => {
-      if (target.dataset.gcalLoaded === '1') return;
-      target.dataset.gcalLoaded = '1';
-      window.calendar.schedulingButton.load({
-        url: GCAL_BOOKING_URL,
-        color: '#22c55e',
-        label: 'Schedule a Call',
-        target,
-      });
-    });
-    if (mobileNav) {
-      mobileNav.querySelectorAll('.gcal-btn-mobile').forEach(wrap => {
-        wrap.addEventListener('click', () => {
-          mobileNav.classList.remove('open');
-        });
-      });
+  const scheduleModal = document.createElement('div');
+  scheduleModal.className = 'schedule-modal-overlay';
+  scheduleModal.setAttribute('role', 'dialog');
+  scheduleModal.setAttribute('aria-modal', 'true');
+  scheduleModal.setAttribute('aria-label', 'Schedule a Call with Coach Lance Miles');
+  scheduleModal.innerHTML = `
+    <div class="schedule-modal-card">
+      <div class="schedule-modal-header">
+        <div>
+          <span class="schedule-modal-eyebrow">Phone Call or FaceTime</span>
+          <h3 class="schedule-modal-title">Schedule a Call</h3>
+        </div>
+        <button type="button" class="schedule-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="schedule-modal-body">
+        <iframe data-src="${GCAL_BOOKING_URL}" title="Schedule a Call with Coach Lance Miles" frameborder="0"></iframe>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(scheduleModal);
+
+  const scheduleIframe = scheduleModal.querySelector('iframe');
+  const openScheduleModal = () => {
+    if (scheduleIframe && !scheduleIframe.getAttribute('src')) {
+      scheduleIframe.setAttribute('src', scheduleIframe.dataset.src);
     }
-    return true;
+    scheduleModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+  const closeScheduleModal = () => {
+    scheduleModal.classList.remove('active');
+    document.body.style.overflow = '';
   };
 
-  window.addEventListener('load', () => {
-    if (!initGcalButtons()) {
-      let attempts = 0;
-      const timer = setInterval(() => {
-        attempts += 1;
-        if (initGcalButtons() || attempts >= 20) clearInterval(timer);
-      }, 250);
+  scheduleModal.querySelector('.schedule-modal-close').addEventListener('click', closeScheduleModal);
+  scheduleModal.addEventListener('click', (e) => {
+    if (e.target === scheduleModal) closeScheduleModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && scheduleModal.classList.contains('active')) {
+      closeScheduleModal();
     }
+  });
+
+  document.querySelectorAll('.schedule-call-trigger').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (mobileNav) mobileNav.classList.remove('open');
+      openScheduleModal();
+    });
   });
 });
